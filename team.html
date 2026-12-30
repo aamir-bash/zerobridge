@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team | Zero Bridge</title>
+<meta name="description" content="The people behind Zero Bridge, led by the team that founded Jukin Media. A global team working around the clock.">
+<link rel="canonical" href="https://www.zerobridge.net/team">
+<meta property="og:title" content="Team | Zero Bridge">
+<meta property="og:description" content="The people behind Zero Bridge, led by the team that founded Jukin Media. A global team working around the clock.">
+<meta property="og:image" content="https://www.zerobridge.net/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23DC2626%22/></svg>">
+<link rel="stylesheet" href="site.css">
+<style>
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 28px;margin-top:48px}
+.people img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:16px;filter:grayscale(1)}
+.people b{display:block;color:var(--red);margin-top:4px}.people p{margin-top:8px;color:var(--grey)}
+.crew>div{padding:24px 0;border-top:1px solid #bbb}.crew>div:last-child{border-bottom:1px solid #bbb}.crew p{margin-top:6px;color:var(--grey)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="in">
+<a class="logo" href="index.html" aria-label="Zero Bridge home">ZERO BRIDGE<i>.</i></a>
+<nav aria-label="Main"><a href="creators.html">For creators</a><a href="careers.html">Careers</a></nav>
+<a class="btn" href="index.html#contact">Talk to us</a>
+</div></header>
+<main id="main">
+<section class="split dark"><div class="say"><h1>We’ve built this before.</h1>
+<p class="lead">Zero Bridge is led by the team that founded Jukin Media and grew it to more than 300 employees before its 2021 acquisition by Trusted Media Brands.</p></div><figure class="still frame"><img src="assets/circle.jpg" alt="Skydivers holding hands in a circle above the clouds" style="object-position:50% 45%"></figure></section>
+<section class="band" id="people" hidden><div class="in"><h2>Who you’ll work with</h2><div class="people"></div></div></section>
+<section class="band soft"><div class="in two"><div><h2>Your team, inside ours.</h2></div>
+<div class="crew">
+<div><h3>One lead</h3><p>Accountable for delivery, quality and cost. The person you call.</p></div>
+<div><h3>A steady team</h3><p>The same people on your work every day, learning your style as they go.</p></div>
+<div><h3>Library and channels, together</h3><p>Metadata, rights, publishing and reporting, handled in one place.</p></div>
+<div><h3>A second pair of eyes</h3><p>Every delivery is checked by a person before it reaches you.</p></div>
+</div></div></section>
+<section class="band red"><div class="in"><h2>One operation. Every time zone.</h2><div class="cols">
+<div><h3>On your hours</h3><p>People working US and UK days, so you always have someone to call.</p></div><div><h3>Through your night</h3><p>Work carries on after you log off, and it’s waiting when you’re back.</p></div><div><h3>All year</h3><p>Channels don’t take holidays. Neither does the schedule.</p></div></div></div></section>
+<script>
+/* ADD YOUR TEAM HERE. Copy the example line for each person, without the two slashes.
+   Put photos in the assets folder. The section appears once there is at least one person. */
+const TEAM=[
+  // {name:"Full name", role:"Job title", bio:"One line about them.", photo:"assets/photo-name.jpg"},
+];
+if(TEAM.length){
+  const box=document.querySelector('.people');
+  for(const p of TEAM){
+    const card=document.createElement('article');
+    if(p.photo){const i=new Image();i.src=p.photo;i.alt=p.name;card.append(i)}
+    for(const [tag,text] of [['h3',p.name],['b',p.role],['p',p.bio]])if(text){const e=document.createElement(tag);e.textContent=text;card.append(e)}
+    box.append(card);
+  }
+  document.querySelector('#people').hidden=false;
+}
+</script>
+</main>
+<footer><div class="in">
+<p class="big" style="color:#fff">The distance is zero.</p>
+<div class="foot">
+<div><p>The production and operations team behind media companies.</p><p style="margin-top:14px">Working worldwide, around the clock.</p></div>
+<div><a href="index.html#services">Services</a><a href="index.html#audit">Library audit</a><a href="creators.html">For creators</a><a href="team.html">Team</a><a href="careers.html">Careers</a></div>
+<div><a href="blog.html">Blog</a><a href="privacy.html">Privacy policy</a><a class="mail" href="index.html#contact">Contact</a><p style="padding-top:7px">© 2026 Zero Bridge</p></div>
+</div></div></footer>
+<script src="site.js"></script>
+
+</body>
+</html>
