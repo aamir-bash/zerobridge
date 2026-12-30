@@ -24,6 +24,11 @@
 .list li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;background:var(--red);vertical-align:1px}
 @media(max-width:560px){.list article{grid-template-columns:1fr}}
 
+.hero{min-height:min(calc(100svh - 68px),780px);display:flex;align-items:flex-end;padding:120px max(5vw,20px) clamp(56px,7vw,92px);overflow:hidden;--fi:22px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,12,16,.92) 6%,rgba(10,12,16,.66) 50%,rgba(10,12,16,.3) 100%)}
+.hero .in{position:relative;z-index:3;width:100%}.hero .lead{color:#fff}
+@media(max-width:700px){.hero{--fi:10px;padding-bottom:64px}}
 .eg{font-size:15px;margin-top:16px}
 .list article{align-items:baseline}
 @media(min-width:821px){.ghead{grid-template-columns:7fr 5fr}}.ghead{align-items:end}.ghead .lead{margin:0}
@@ -59,7 +64,9 @@
 <a class="btn" href="index.html#contact">Talk to us</a>
 </div></header>
 <main id="main">
-<section class="band dark top"><div class="in"><h1>Make the content.<br>Close the deals.<br>We run the rest.</h1>
+<section class="hero dark frame">
+<video autoplay muted loop playsinline poster="assets/bridge.jpg" aria-hidden="true"><source src="assets/bridge.mp4" type="video/mp4"></video>
+<div class="in"><h1>Make the content.<br>Close the deals.<br>We run the rest.</h1>
 <p class="lead">Your time belongs on ideas, revenue and partnerships. We take care of everything behind the channel, for one low monthly fee and no commission.</p>
 <div class="acts"><a class="btn" href="#contact">Get a team behind you</a><a class="btn line" href="#growth">See the data side</a></div></div></section>
 <section class="band grid"><div class="in two svc">
