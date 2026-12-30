@@ -1,847 +1,166 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zero Bridge | Media Infrastructure</title>
-   
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23DC2626%22/></svg>" />
-   
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Bridge | Production and operations for media companies</title>
+<meta name="description" content="Zero Bridge is the production and operations team behind media companies: library and rights, social and FAST channels, AI studio and production.">
+<link rel="canonical" href="https://www.zerobridge.net/">
+<meta property="og:title" content="Zero Bridge | Production and operations for media companies">
+<meta property="og:description" content="Zero Bridge is the production and operations team behind media companies: library and rights, social and FAST channels, AI studio and production.">
+<meta property="og:image" content="https://www.zerobridge.net/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23DC2626%22/></svg>">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero{min-height:min(calc(100svh - 68px),860px);display:flex;align-items:flex-end;padding:120px max(5vw,20px) clamp(56px,7vw,92px);overflow:hidden;--fi:22px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,12,16,.93) 8%,rgba(10,12,16,.62) 48%,rgba(10,12,16,.12) 88%)}
+.hero .in{position:relative;z-index:3;width:100%}
+@media(max-width:700px){.hero{--fi:10px;padding-bottom:64px}}
+.hero h1{max-width:12.5em}.hero .lead{color:#fff}
+.rtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.rtop h2{max-width:11em}
+.clock{font-size:20px}.clock b{font-size:clamp(34px,4vw,54px);font-weight:750;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.02em}
+#board{--w:220px;position:relative;margin-top:clamp(36px,5vw,64px)}
+.row{display:grid;grid-template-columns:var(--w) 1fr;align-items:center;border-top:1px solid #33363b;min-height:66px}
+.who{display:flex;justify-content:space-between;gap:12px;padding-right:22px;line-height:1.2}
+.who span{color:var(--on-dark);font-variant-numeric:tabular-nums}
+.track{position:relative;height:36px;background:repeating-linear-gradient(90deg,#2a2d32 0 1px,transparent 1px 4.1667%)}
+.track i{position:absolute;top:0;bottom:0;background:#5d6269}.track i.now{background:#fff}.track i.zb{background:var(--red)}
+.axis{display:flex;justify-content:space-between;margin-left:var(--w);padding-top:10px;border-top:1px solid #33363b;color:var(--on-dark);font-size:14px;font-variant-numeric:tabular-nums}
+.over{position:absolute;left:var(--w);right:0;top:-10px;bottom:30px;pointer-events:none}
+#head{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#ff4b4b;box-shadow:0 0 0 2px var(--ink)}
+#head::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:10px solid #ff4b4b}
+.note{margin-top:22px;font-size:15px}
+@media(max-width:700px){#board{--w:0px}.row{grid-template-columns:1fr;padding:12px 0 14px;gap:8px}.who{padding:0}}
+.stick{align-self:start}
+@media(min-width:821px){.stick{position:sticky;top:110px}}
+.svc h2,.svc .lead{background:var(--paper);width:fit-content}
+.list{background:var(--paper);border:1px solid var(--line)}
+.list article{display:grid;grid-template-columns:2fr 3fr;gap:12px 28px;padding:30px clamp(20px,3vw,36px);border-top:1px solid var(--line)}
+.list article:first-child{border:0}.list article:hover{background:var(--ink);color:#fff}
+.list ul{list-style:none;padding:0;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--grey);font-size:15px}
+.list article:hover ul{color:var(--on-dark)}
+.list li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;background:var(--red);vertical-align:1px}
+@media(max-width:560px){.list article{grid-template-columns:1fr}}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(32px,4vw,56px) 32px;margin-top:clamp(36px,5vw,60px)}
+.nums b{display:block;font-weight:850;font-stretch:110%;letter-spacing:-.04em;line-height:1;font-size:clamp(34px,4.2vw,58px)}
+.nums p{margin-top:10px;max-width:20em}
+.n1{grid-column:1/-1}.n1 b{font-size:clamp(58px,15.2vw,216px);letter-spacing:-.06em;line-height:.86}
+.nums .n1 p{font-size:20px;margin-top:34px;max-width:none}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}}
+#clients{padding-inline:0;overflow:hidden}
+.ctop{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-inline:max(5vw,20px);max-width:none}
+@media(min-width:1423px){.ctop{padding-inline:calc((100vw - 1280px)/2)}}
+#hold{flex:none;padding:0;background:none;border:0;color:var(--on-dark);font:600 16px Archivo,Arial,sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}#hold:hover{color:#fff}
+@media(max-width:600px){.ctop{display:block}#hold{margin-top:10px}}
+.logos{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(40px,4vw,60px)}
+.roll{display:flex;width:max-content;animation:roll 55s linear infinite}.roll.back{animation-direction:reverse}
+.set{display:flex;align-items:center;flex:none}
+.set>*{flex:none;margin-right:clamp(56px,6vw,96px)}
+.set img{height:auto;width:auto;max-height:60px;max-width:160px}
+.word{font-size:25px;font-weight:700;line-height:1;white-space:nowrap}
+.logos:hover .roll,.logos.held .roll{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#hold,.set[aria-hidden]{display:none}.roll{width:auto;padding-inline:max(5vw,20px)}.set{flex:1;flex-wrap:wrap;row-gap:32px}}
+.panel{padding:clamp(28px,4vw,48px)}
+.panel dl>div{display:grid;grid-template-columns:1fr 2fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.45)}
+.panel dt{font-weight:750}.panel p{margin-top:22px;font-weight:650;font-size:19px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="in">
+<a class="logo" href="index.html" aria-label="Zero Bridge home">ZERO BRIDGE<i>.</i></a>
+<nav aria-label="Main"><a href="creators.html">For creators</a><a href="careers.html">Careers</a></nav>
+<a class="btn" href="index.html#contact">Talk to us</a>
+</div></header>
+<main id="main">
+<section class="hero dark frame">
+<video autoplay muted loop playsinline poster="assets/hero.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+<div class="in">
+<h1>We run the work behind your content.</h1>
+<p class="lead">Zero Bridge is the production and operations team behind media companies. We build the teams, run the workflows and manage the channels, so you can grow your audience, control your costs and stay focused on the creative.</p>
+<div class="acts"><a class="btn" href="#audit">Start with a library audit</a><a class="btn line" href="#services">See what we do</a></div>
+</div>
+</section>
 
-    <style>
-      * {
-        font-family: 'Inter', sans-serif;
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+<section class="band dark" id="relay"><div class="in">
+<div class="rtop"><h2>Your day ends. The work doesn’t.</h2><p class="clock"><b id="utc">00:00:00</b> UTC</p></div>
+<div id="board" role="img" aria-label="Office hours in Los Angeles, New York, London and Singapore on a 24-hour line, with Zero Bridge covering all 24 hours">
+<div id="rows"></div>
+<div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<div class="over"><div id="head"></div></div>
+</div>
+<p class="note">A 9 to 6 day in each city, shown in UTC. The red line is now.</p>
+</div></section>
 
-      body {
-        background-color: #FFFFFF;
-        overflow-x: hidden;
-        text-transform: lowercase;
-        -webkit-font-smoothing: antialiased;
-      }
+<section class="band grid" id="services"><div class="in two svc">
+<div class="stick"><h2>One team, from library to screen.</h2><p class="lead">Take the whole operation or start with one part of it. Your team keeps creative control either way.</p></div>
+<div class="list">
+<article><h3>Operations</h3><div><p>We fix how the work gets done: clearer roles, fewer bottlenecks and faster approvals, with AI built in where it saves time.</p><ul><li>Workflow design</li><li>Production management</li><li>Cost tracking</li><li>AI in the workflow</li></ul></div></article>
+<article><h3>Building your team for you</h3><div><p>Media and entertainment is where we come from. Tell us the role, and we’ll find the person who fits your brand, your pace and your standards.</p><ul><li>Editors</li><li>Designers</li><li>Producers</li><li>Channel managers</li></ul></div></article>
+<article><h3>Library and rights</h3><div><p>Know what you own, where it can run and for how long. Every asset tagged, logged and ready to earn.</p><ul><li>Metadata</li><li>Ingestion and QC</li><li>Rights records</li><li>Music cue sheets</li><li>YouTube CMS</li></ul></div></article>
+<article><h3>Publishing</h3><div><p>One team to get every video live, from social to FAST. You make it. We get it out there, and tell you what’s working.</p><ul><li>Titles and thumbnails</li><li>Scheduling</li><li>FAST programming</li><li>Captions</li><li>Performance reporting</li></ul></div></article>
+<article><h3>AI studio</h3><div><p>New formats without a new shoot. Created with AI, then directed, shaped and signed off by people.</p><ul><li>Digital presenters</li><li>Generative video</li><li>Voice and dubbing</li><li>Restoration</li></ul></div></article>
+<article><h3>Production</h3><div><p>Broadcast-ready work in your voice, from editors who learn your brand and stay on it.</p><ul><li>Editing</li><li>Motion graphics</li><li>Animation</li><li>Color</li><li>Sound</li></ul></div></article>
+</div>
+</div></section>
 
-      ::selection {
-        background: #000;
-        color: #fff;
-      }
+<section class="band dark" id="proof"><div class="in">
+<h2>What we moved in 2026</h2>
+<div class="nums">
+<div class="n1"><b>150,000+</b><p>minutes of content processed. That’s 104 days, back to back.</p></div>
+<div><b>5,000+</b><p>library videos managed and refreshed</p></div>
+<div><b>1,800+</b><p>projects finished</p></div>
+<div><b>100+ hrs</b><p>of AI-generated and AI-assisted content</p></div>
+<div><b>2</b><p>FAST channels programmed for 24/7 streaming</p></div>
+</div></div></section>
 
-      .unified-heading {
-        font-size: clamp(2.8rem, 12vw, 8rem);
-        font-weight: 800;
-        line-height: 0.9;
-        letter-spacing: -0.04em;
-      }
-      @media (min-width: 768px) {
-        .unified-heading {
-          line-height: 0.85;
-          letter-spacing: -0.06em;
-        }
-      }
+<section class="band soft"><div class="in">
+<h2>More output. Same creative control.</h2>
+<div class="cols">
+<div><h3>Your team leads</h3><p>Creative decisions and final approval stay with you. We add the volume.</p></div>
+<div><h3>Your rules, your tools</h3><p>We work inside your workflow and to your standards, so it feels like one team.</p></div>
+<div><h3>Secure from day one</h3><p>NDAs as standard, controlled access and secure file transfer on every project.</p></div>
+<div><h3>One simple price</h3><p>Talent, supervision, QC, equipment and infrastructure in one predictable rate.</p></div>
+</div></div></section>
 
-      .standard-body {
-        font-size: clamp(1rem, 2.5vw, 1.5rem);
-        line-height: 1.4;
-        letter-spacing: -0.02em;
-      }
+<section class="band dark" id="clients"><div class="in ctop"><h2>We work with top brands and publishers.</h2><button id="hold" type="button" aria-pressed="false">Pause</button></div>
+<div class="logos">
+<div class="roll "><div class="set"><img src="assets/logo-pocketwatch.png" alt="pocket.watch"><img src="assets/logo-fairground.png" alt="Fairground"><span class="word">Business Traveller</span><img src="assets/logo-itv.png" alt="ITV"><img src="assets/logo-booking.png" alt="Booking.com"><img src="assets/logo-futureplc.png" alt="Future PLC"><img src="assets/logo-carlsberg.png" alt="Carlsberg"><img src="assets/logo-lostin.png" alt="Lost iN"><img src="assets/logo-swns.png" alt="SWNS"><img src="assets/logo-sbx.png" alt="SBX Cars"></div><div class="set" aria-hidden="true"><img src="assets/logo-pocketwatch.png" alt=""><img src="assets/logo-fairground.png" alt=""><span class="word">Business Traveller</span><img src="assets/logo-itv.png" alt=""><img src="assets/logo-booking.png" alt=""><img src="assets/logo-futureplc.png" alt=""><img src="assets/logo-carlsberg.png" alt=""><img src="assets/logo-lostin.png" alt=""><img src="assets/logo-swns.png" alt=""><img src="assets/logo-sbx.png" alt=""></div></div>
+<div class="roll back"><div class="set"><img src="assets/logo-shell.png" alt="Shell"><img src="assets/logo-ink.png" alt="Ink"><img src="assets/logo-bbc.png" alt="BBC"><img src="assets/logo-discovery.png" alt="Discovery Networks"><img src="assets/logo-newsuk.png" alt="News UK"><img src="assets/logo-zomato.png" alt="Zomato"><img src="assets/logo-copa90.png" alt="COPA90"><img src="assets/logo-biggerbang.png" alt="Bigger Bang"><img src="assets/logo-re.png" alt="RE:"></div><div class="set" aria-hidden="true"><img src="assets/logo-shell.png" alt=""><img src="assets/logo-ink.png" alt=""><img src="assets/logo-bbc.png" alt=""><img src="assets/logo-discovery.png" alt=""><img src="assets/logo-newsuk.png" alt=""><img src="assets/logo-zomato.png" alt=""><img src="assets/logo-copa90.png" alt=""><img src="assets/logo-biggerbang.png" alt=""><img src="assets/logo-re.png" alt=""></div></div>
+</div></section>
 
-      .relay-blurb {
-        font-size: clamp(1.2rem, 3vw, 1.9rem);
-        line-height: 1.35;
-        letter-spacing: -0.02em;
-      }
+<section class="band red" id="audit"><div class="in two">
+<div><h2>Start with a library audit.</h2><p class="lead">See what your library is missing, and what to fix first.</p><div class="acts"><a class="btn white" href="#contact">Book an audit</a></div></div>
+<div class="panel frame"><dl>
+<div><dt>Metadata</dt><dd>Gaps and errors, title by title.</dd></div>
+<div><dt>Rights</dt><dd>What’s clear, unclear or missing.</dd></div>
+<div><dt>Packaging</dt><dd>Thumbnails and artwork that need work.</dd></div>
+<div><dt>Channels</dt><dd>A health check across social and FAST.</dd></div>
+</dl><p>You get a scored report and a ranked action plan, for one fixed fee.</p></div>
+</div></section>
 
-      .video-overlay {
-        background: radial-gradient(circle at center, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,1) 100%);
-      }
-      .engine-vignette {
-        background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.9) 100%);
-      }
-      .relay-vignette {
-        background: radial-gradient(circle at center, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 60%, rgba(255,255,255,1) 100%);
-      }
+<section class="band" id="contact"><div class="in">
+<h2>You’re the client. Clients don’t fill in forms.</h2>
+<p class="lead">Leave us your email. We’ll do the talking.</p>
+<form id="contact-form">
+<label for="email">Your email</label>
+<div class="ask"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" required><button class="btn">Your move, Zero Bridge</button></div>
+<p id="sent" role="status">That’s it. No dropdowns, no “how did you hear about us?”</p>
+</form>
+</div></section>
+</main>
+<footer><div class="in">
+<p class="big" style="color:#fff">The distance is zero.</p>
+<div class="foot">
+<div><p>The production and operations team behind media companies.</p><p style="margin-top:14px">Working worldwide, around the clock.</p></div>
+<div><a href="index.html#services">Services</a><a href="index.html#audit">Library audit</a><a href="creators.html">For creators</a><a href="team.html">Team</a><a href="careers.html">Careers</a></div>
+<div><a href="blog.html">Blog</a><a href="privacy.html">Privacy policy</a><a class="mail" href="index.html#contact">Contact</a><p style="padding-top:7px">© 2026 Zero Bridge</p></div>
+</div></div></footer>
+<script src="site.js"></script>
 
-      @keyframes pulse {
-        0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
-        70%  { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
-      }
-      .pulse-dot { animation: pulse 2s infinite; }
-
-      .reveal {
-        transition: opacity 1s ease-out, transform 1s ease-out;
-        opacity: 0;
-        transform: translateY(2rem);
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .brand-text {
-        transition: all 0.4s ease;
-        opacity: 0.4;
-        filter: grayscale(1);
-        cursor: default;
-      }
-      .brand-text:hover {
-        opacity: 1;
-        filter: grayscale(0);
-        transform: translateY(-2px);
-      }
-
-      nav {
-        position: fixed;
-        width: 100%;
-        z-index: 100;
-        padding: 1.5rem 3rem;
-        transition: all 0.7s ease;
-      }
-      nav.scrolled {
-        background: rgba(255,255,255,0.95);
-        backdrop-filter: blur(12px);
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px solid #f4f4f5;
-      }
-      .nav-inner {
-        max-width: 1600px;
-        margin: 0 auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .nav-logo { cursor: pointer; display: flex; flex-direction: column; }
-      .nav-logo-main {
-        font-size: clamp(1rem, 2vw, 1.25rem);
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: -0.05em;
-      }
-      .nav-logo-sub {
-        font-size: 0.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.3em;
-        color: #a1a1aa;
-        font-weight: 700;
-        margin-top: 2px;
-      }
-      .btn-initiate {
-        background: #000;
-        color: #fff;
-        padding: 0.65rem 1.75rem;
-        border-radius: 9999px;
-        font-size: 0.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        font-weight: 700;
-        border: none;
-        cursor: pointer;
-        transition: background 0.3s;
-      }
-      .btn-initiate:hover { background: #DC2626; }
-
-      #hero {
-        position: relative;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        padding: 0 1.5rem;
-        overflow: hidden;
-        background: #fff;
-      }
-      @media (min-width: 768px) { #hero { padding: 0 5rem; } }
-
-      #hero-video-wrap {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-      }
-      #hero-video-wrap video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        opacity: 0.9;
-        pointer-events: none;
-      }
-      #hero-video-wrap .video-overlay {
-        position: absolute;
-        inset: 0;
-      }
-      #hero-content {
-        position: relative;
-        z-index: 10;
-        max-width: 1400px;
-      }
-      .hero-bullet {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin-top: 1.5rem;
-      }
-      .hero-bullet-dot {
-        width: 6px; height: 6px;
-        border-radius: 50%;
-        background: rgba(220,38,38,0.8);
-        flex-shrink: 0;
-      }
-      .hero-bullet-text {
-        font-size: clamp(1rem, 1.5vw, 1.31rem);
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        text-transform: uppercase;
-        color: #000;
-        line-height: 1.2;
-      }
-
-      #mission {
-        padding: 8rem 1.5rem;
-        background: #fff;
-        border-top: 1px solid #fafafa;
-        text-align: center;
-      }
-      @media (min-width: 768px) { #mission { padding: 12rem 5rem; } }
-      .mission-inner { max-width: 1200px; margin: 0 auto; }
-      .mission-heading-wrap { margin-bottom: 3rem; }
-      .mission-body { max-width: 64rem; margin: 0 auto; }
-      .mission-p1 {
-        font-size: clamp(1.875rem, 5vw, 3.75rem);
-        font-weight: 900;
-        letter-spacing: -0.04em;
-        line-height: 0.9;
-        color: #000;
-        margin-bottom: 2rem;
-      }
-      .mission-divider {
-        width: 5rem; height: 1px;
-        background: #DC2626;
-        margin: 2rem auto;
-        opacity: 0.3;
-      }
-      .mission-p2 {
-        font-size: clamp(1.25rem, 2.5vw, 2.25rem);
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        line-height: 1.2;
-        color: #a1a1aa;
-      }
-
-      #engine {
-        position: relative;
-        background: #000;
-        color: #fff;
-        padding: 8rem 1.5rem;
-        overflow: hidden;
-      }
-      @media (min-width: 768px) { #engine { padding: 10rem 5rem; } }
-      #engine-bg {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-      }
-      #engine-bg img {
-        width: 100%; height: 100%;
-        object-fit: cover;
-        opacity: 0.3;
-        filter: grayscale(1) contrast(1.25);
-        mix-blend-mode: luminosity;
-      }
-      #engine-bg .engine-vignette { position: absolute; inset: 0; }
-      .engine-inner {
-        position: relative;
-        z-index: 10;
-        max-width: 1400px;
-        margin: 0 auto;
-        text-align: center;
-      }
-      .engine-eyebrow {
-        font-size: 0.625rem;
-        letter-spacing: 0.4em;
-        color: #DC2626;
-        font-weight: 700;
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 2rem;
-      }
-      .engine-grid {
-        display: grid;
-        border-top: 1px solid rgba(255,255,255,0.1);
-        margin-top: 5rem;
-      }
-      @media (min-width: 1024px) {
-        .engine-grid { grid-template-columns: repeat(3, 1fr); }
-      }
-      .engine-card {
-        padding: 4rem 1rem;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-      @media (min-width: 1024px) {
-        .engine-card {
-          border-bottom: none;
-          border-right: 1px solid rgba(255,255,255,0.1);
-          padding: 6rem 3rem;
-        }
-        .engine-card:last-child { border-right: none; }
-      }
-      .engine-card-num {
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: #DC2626;
-        margin-bottom: 0.5rem;
-      }
-      .engine-card-label {
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: rgba(255,255,255,0.4);
-        margin-bottom: 2rem;
-      }
-      .engine-card-text {
-        font-size: clamp(1rem, 2.5vw, 1.5rem);
-        font-weight: 700;
-        line-height: 1.4;
-        letter-spacing: -0.02em;
-        max-width: 24rem;
-        transition: color 0.3s;
-      }
-      .engine-card:hover .engine-card-text { color: #DC2626; }
-
-      #relay {
-        position: relative;
-        padding: 8rem 1.5rem;
-        background: #f4f4f5;
-        border-bottom: 1px solid #e4e4e7;
-        overflow: hidden;
-        text-align: center;
-      }
-      @media (min-width: 768px) { #relay { padding: 12rem 5rem; } }
-      #relay-bg {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-      }
-      #relay-bg img {
-        width: 100%; height: 100%;
-        object-fit: cover;
-        filter: brightness(0.9) contrast(1.1);
-      }
-      #relay-bg .relay-vignette { position: absolute; inset: 0; }
-      .relay-inner {
-        position: relative;
-        z-index: 10;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-      .relay-stats {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        margin-top: 5rem;
-        max-width: 56rem;
-        margin-left: auto;
-        margin-right: auto;
-      }
-      @media (min-width: 768px) {
-        .relay-stats { grid-template-columns: repeat(3, 1fr); }
-      }
-      .relay-stat {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 2rem;
-        border: 1px solid #e4e4e7;
-        border-radius: 1.875rem;
-        background: #fff;
-        transition: transform 0.5s;
-      }
-      .relay-stat:hover { transform: scale(1.05); }
-      .relay-stat-num {
-        font-size: 2.25rem;
-        font-weight: 900;
-        letter-spacing: -0.04em;
-        margin-bottom: 0.25rem;
-      }
-      .relay-stat-label {
-        font-size: 0.5rem;
-        letter-spacing: 0.4em;
-        color: #71717a;
-        font-weight: 700;
-        text-transform: uppercase;
-      }
-
-      #livebar {
-        padding: 1.5rem 1.5rem 0;
-        background: #fff;
-        border-top: 1px solid #fafafa;
-      }
-      @media (min-width: 768px) { #livebar { padding: 1.5rem 5rem 0; } }
-      .livebar-inner {
-        max-width: 1400px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2rem;
-        border-top: 1px solid #e4e4e7;
-        border-bottom: 1px solid #e4e4e7;
-        padding: 3rem 0;
-      }
-      @media (min-width: 768px) {
-        .livebar-inner { flex-direction: row; justify-content: space-between; }
-      }
-      .live-badge { display: flex; align-items: center; gap: 1rem; }
-      .live-label {
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.4em;
-        color: #a1a1aa;
-        text-transform: uppercase;
-      }
-      .live-time-wrap { text-align: center; }
-      @media (min-width: 768px) { .live-time-wrap { text-align: right; } }
-      .live-time-label {
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.4em;
-        color: #a1a1aa;
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 0.5rem;
-      }
-      #utc-clock {
-        font-size: clamp(1.875rem, 4vw, 2.25rem);
-        font-weight: 900;
-        letter-spacing: -0.04em;
-        color: #000;
-      }
-      .utc-suffix {
-        color: #d4d4d8;
-        font-size: 1.25rem;
-        font-weight: 500;
-        margin-left: 0.5rem;
-      }
-
-      #brands {
-        padding: 2rem 1.5rem 8rem;
-        background: #fff;
-        overflow: hidden;
-        text-align: center;
-      }
-      @media (min-width: 768px) { #brands { padding: 2rem 5rem 12rem; } }
-      .brands-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 4rem 2rem;
-        align-items: center;
-        max-width: 1400px;
-        margin: 6rem auto 0;
-      }
-      @media (min-width: 768px) { .brands-grid { grid-template-columns: repeat(4, 1fr); } }
-      @media (min-width: 1024px) { .brands-grid { grid-template-columns: repeat(5, 1fr); } }
-      .brand-name {
-        font-weight: 900;
-        font-size: clamp(1.25rem, 2vw, 1.5rem);
-        letter-spacing: -0.03em;
-        text-transform: uppercase;
-        color: #000;
-        display: block;
-        text-align: center;
-      }
-      .bbc-wrap { display: flex; gap: 2px; justify-content: center; transform: scale(1.1); }
-      .bbc-box {
-        width: 24px; height: 24px;
-        background: #000; color: #fff;
-        display: flex; align-items: center; justify-content: center;
-        font-weight: 900; font-size: 10px;
-      }
-      .brand-re {
-        border: 2px solid #000;
-        padding: 2px 12px;
-        font-weight: 900;
-        font-size: 1.125rem;
-        text-transform: uppercase;
-        display: inline-block;
-      }
-      .brand-sbx {
-        display: flex; align-items: center; gap: 4px;
-        font-weight: 900; font-size: 0.875rem;
-        letter-spacing: 0.2em; text-transform: uppercase;
-        justify-content: center;
-      }
-      .brand-sbx-divider { width: 1px; height: 24px; background: #d4d4d8; }
-
-      footer {
-        padding: 8rem 1.5rem;
-        text-align: center;
-        background: #000;
-        color: #fff;
-      }
-      @media (min-width: 768px) { footer { padding: 16rem 5rem; } }
-      .footer-inner { max-width: 1400px; margin: 0 auto; }
-      .btn-signal {
-        display: inline-flex;
-        align-items: center;
-        gap: 1.5rem;
-        margin: 4rem auto 0;
-        font-size: 0.625rem;
-        letter-spacing: 0.4em;
-        font-weight: 700;
-        text-transform: uppercase;
-        border: 1px solid #27272a;
-        padding: 1.5rem 4rem;
-        border-radius: 9999px;
-        background: transparent;
-        color: #fff;
-        cursor: pointer;
-        transition: all 0.3s;
-      }
-      .btn-signal:hover { background: #fff; color: #000; }
-      .btn-signal svg { transition: transform 0.3s; }
-      .btn-signal:hover svg { transform: translateX(8px); }
-      .footer-hubs {
-        display: flex; flex-direction: column;
-        align-items: center; gap: 2rem;
-        margin-top: 6rem;
-        font-size: 0.625rem; letter-spacing: 0.3em;
-        color: #DC2626; font-weight: 700; text-transform: uppercase;
-      }
-      @media (min-width: 768px) {
-        .footer-hubs { flex-direction: row; justify-content: center; gap: 6rem; margin-top: 12rem; }
-      }
-
-      #modal {
-        display: none;
-        position: fixed; inset: 0; z-index: 200;
-        align-items: center; justify-content: center;
-        padding: 1rem;
-        background: rgba(255,255,255,0.95);
-        backdrop-filter: blur(20px);
-      }
-      #modal.open { display: flex; }
-      .modal-close {
-        position: absolute; top: 2rem; right: 2rem;
-        background: none; border: none; cursor: pointer;
-        color: #a1a1aa; transition: color 0.3s;
-      }
-      .modal-close:hover { color: #000; }
-      .modal-inner { max-width: 36rem; width: 100%; text-align: left; }
-      .modal-title {
-        font-size: clamp(2rem, 5vw, 3rem);
-        font-weight: 900; letter-spacing: -0.04em;
-        color: #000; margin-bottom: 2rem;
-      }
-      .modal-field {
-        width: 100%; background: transparent;
-        border: none; border-bottom: 1px solid #e4e4e7;
-        padding: 1rem 0; outline: none;
-        font-size: clamp(1rem, 2.5vw, 1.5rem);
-        color: #000; margin-bottom: 1.5rem;
-        display: block; transition: border-color 0.3s;
-        text-transform: lowercase; font-family: 'Inter', sans-serif;
-      }
-      .modal-field::placeholder { color: #a1a1aa; }
-      .modal-field:focus { border-color: #000; }
-      textarea.modal-field { resize: none; }
-      .modal-submit {
-        width: 100%; background: #000; color: #fff;
-        padding: 1.25rem 0; border-radius: 9999px;
-        font-weight: 700; text-transform: uppercase;
-        letter-spacing: 0.3em; font-size: 0.625rem;
-        border: none; cursor: pointer; transition: background 0.3s;
-        margin-top: 0.5rem; font-family: 'Inter', sans-serif;
-      }
-      .modal-submit:hover { background: #DC2626; }
-      .modal-success { display: none; padding: 4rem 0; text-align: center; }
-      .modal-success.visible { display: block; }
-      .modal-success svg { color: #16a34a; margin: 0 auto 1.5rem; display: block; }
-      .modal-success-title {
-        font-size: 1.5rem; font-weight: 700;
-        text-transform: uppercase; letter-spacing: -0.02em; color: #000;
-      }
-      .modal-success-sub { color: #71717a; margin-top: 0.5rem; }
-    </style>
-  </head>
-
-  <body>
-
-    <nav id="main-nav">
-      <div class="nav-inner">
-        <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-          <span class="nav-logo-main">ZERO BRIDGE<span style="color:#DC2626">.</span></span>
-          <span class="nav-logo-sub">GLOBAL CONTENT INFRASTRUCTURE</span>
-        </div>
-        <button class="btn-initiate" onclick="openModal()">INITIATE</button>
-      </div>
-    </nav>
-
-    <section id="hero">
-      <div id="hero-video-wrap">
-        <video autoplay muted loop playsinline>
-          <source src="https://cdn.jsdelivr.net/gh/aamir-bash/assets@main/hero.mp4" type="video/mp4" />
-        </video>
-        <div class="video-overlay"></div>
-      </div>
-      <div id="hero-content" class="reveal">
-        <h1 class="unified-heading" style="color:#000">
-          where <br />
-          storytelling <br />
-          meets <span style="color:#DC2626">scale.</span>
-        </h1>
-        <div class="hero-bullet">
-          <div class="hero-bullet-dot"></div>
-          <p class="hero-bullet-text">live production hubs delivering 60%+ savings for clients</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="mission">
-      <div class="mission-inner reveal">
-        <div class="mission-heading-wrap">
-          <h2 class="unified-heading" style="color:#e4e4e7">
-            the <span style="color:#000">mission<span style="color:#DC2626">.</span></span>
-          </h2>
-        </div>
-        <div class="mission-body">
-          <p class="mission-p1">
-            always-on content operations<br />for brands that publish daily.
-          </p>
-          <div class="mission-divider"></div>
-          <p class="mission-p2">
-            zero bridge is an end-to-end media studio helping publishers solve the content velocity problem. we build the systems and workflows that turn great ideas into consistent content output without bottlenecks.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="engine">
-      <div id="engine-bg">
-        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=2070&auto=format&fit=crop" alt="" />
-        <div class="engine-vignette"></div>
-      </div>
-      <div class="engine-inner">
-        <div class="reveal">
-          <span class="engine-eyebrow">WHAT WE DO</span>
-          <h3 class="unified-heading">our engine<span style="color:#DC2626">.</span></h3>
-        </div>
-        <div class="engine-grid">
-          <div class="engine-card reveal">
-            <span class="engine-card-num">01</span>
-            <span class="engine-card-label">CONNECT</span>
-            <p class="engine-card-text">we integrate publishers and media companies with global creatives and dedicated teams to produce and package content at optimised costs.</p>
-          </div>
-          <div class="engine-card reveal">
-            <span class="engine-card-num">02</span>
-            <span class="engine-card-label">EMPOWER</span>
-            <p class="engine-card-text">our world-class platform-agnostic production engine enables brands to scale new heights powered by talent, technology and experience.</p>
-          </div>
-          <div class="engine-card reveal">
-            <span class="engine-card-num">03</span>
-            <span class="engine-card-label">EXECUTE</span>
-            <p class="engine-card-text">serving as your extended team, our operations handle the heavy lifting, enabling you to produce and publish high volume content daily across diverse formats.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="relay">
-      <div id="relay-bg">
-        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" alt="" />
-        <div class="relay-vignette"></div>
-      </div>
-      <div class="relay-inner">
-        <div class="reveal">
-          <h3 class="unified-heading">
-            while you sleep, <br /><span style="color:#DC2626">we execute.</span>
-          </h3>
-          <p class="relay-blurb" style="font-weight:700;color:#000;max-width:64rem;margin:3rem auto 0">
-            our hubs across india act as a 24/7 extension of your team.<br />
-            we leverage the timezone advantage and vast talent pool<br />
-            for a seamless, agile daily workflow.
-          </p>
-        </div>
-        <div class="relay-stats reveal">
-          <div class="relay-stat">
-            <span class="relay-stat-num">24/7</span>
-            <span class="relay-stat-label">UPTIME</span>
-          </div>
-          <div class="relay-stat">
-            <span class="relay-stat-num">60%</span>
-            <span class="relay-stat-label">COST SAVING</span>
-          </div>
-          <div class="relay-stat">
-            <span class="relay-stat-num">365</span>
-            <span class="relay-stat-label">DAYS A YEAR</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="livebar">
-      <div class="livebar-inner reveal">
-        <div class="live-badge">
-          <div class="pulse-dot" style="width:10px;height:10px;background:#16a34a;border-radius:50%"></div>
-          <span class="live-label">OPERATIONS LIVE</span>
-        </div>
-        <div class="live-time-wrap">
-          <span class="live-time-label">GLOBAL TIME</span>
-          <span id="utc-clock">00:00:00 <span class="utc-suffix">UTC</span></span>
-        </div>
-      </div>
-    </section>
-
-    <section id="brands">
-      <div class="reveal">
-        <h3 class="unified-heading">
-          we work with the top <br />brands and <span style="color:#DC2626">publishers.</span>
-        </h3>
-        <div class="brands-grid">
-          <div class="brand-text bbc-wrap">
-            <div class="bbc-box">b</div>
-            <div class="bbc-box">b</div>
-            <div class="bbc-box">c</div>
-          </div>
-          <span class="brand-text brand-name">shell</span>
-          <span class="brand-text brand-name">discovery</span>
-          <span class="brand-text brand-name">booking.com</span>
-          <span class="brand-text brand-name">itv</span>
-          <span class="brand-text brand-name">copa90</span>
-          <span class="brand-text brand-name">zomato</span>
-          <span class="brand-text brand-name">carlsberg</span>
-          <span class="brand-text brand-name">future plc</span>
-          <span class="brand-text brand-name">lost in</span>
-          <span class="brand-text brand-name">bigger bang</span>
-          <span class="brand-text brand-name">swns</span>
-          <div class="brand-text" style="display:flex;justify-content:center">
-            <span class="brand-re">re:</span>
-          </div>
-          <div class="brand-text brand-sbx">
-            <span>sbx</span>
-            <div class="brand-sbx-divider"></div>
-            <span>cars</span>
-          </div>
-          <span class="brand-text brand-name" style="color:#a1a1aa;letter-spacing:0.15em">news uk</span>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="footer-inner reveal">
-        <h2 class="unified-heading" style="color:#fff">
-          the distance <br />
-          <span style="color:#DC2626;text-decoration:underline;text-underline-offset:12px;text-decoration-color:rgba(220,38,38,0.2)">is zero.</span>
-        </h2>
-        <button class="btn-signal" onclick="openModal()">
-          <span>INITIATE SIGNAL</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </button>
-        <div class="footer-hubs">
-          <span>BANGALORE HQ</span>
-          <span>DELHI NCR</span>
-        </div>
-      </div>
-    </footer>
-
-    <div id="modal">
-      <button class="modal-close" onclick="closeModal()">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-      <div class="modal-inner">
-        <h2 class="modal-title">initiate.</h2>
-        <div id="modal-form-wrap">
-          <input id="f-name" class="modal-field" type="text" placeholder="enter name" required />
-          <input id="f-email" class="modal-field" type="email" placeholder="your@email.com" required />
-          <textarea id="f-query" class="modal-field" rows="3" placeholder="how can we bridge the gap?"></textarea>
-          <button class="modal-submit" onclick="submitForm()">send the signal</button>
-        </div>
-        <div class="modal-success" id="modal-success">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-          <p class="modal-success-title">Signal Received.</p>
-          <p class="modal-success-sub">we will bridge the gap shortly.</p>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      const revealEls = document.querySelectorAll('.reveal');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            observer.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      revealEls.forEach(el => observer.observe(el));
-
-      window.addEventListener('scroll', () => {
-        document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 50);
-      });
-
-      function updateClock() {
-        const now = new Date();
-        const h = String(now.getUTCHours()).padStart(2, '0');
-        const m = String(now.getUTCMinutes()).padStart(2, '0');
-        const s = String(now.getUTCSeconds()).padStart(2, '0');
-        document.getElementById('utc-clock').innerHTML = `${h}:${m}:${s} <span class="utc-suffix">UTC</span>`;
-      }
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      function openModal() {
-        document.getElementById('modal').classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeModal() {
-        document.getElementById('modal').classList.remove('open');
-        document.body.style.overflow = '';
-        setTimeout(() => {
-          document.getElementById('modal-form-wrap').style.display = 'block';
-          document.getElementById('modal-success').classList.remove('visible');
-          document.getElementById('f-name').value = '';
-          document.getElementById('f-email').value = '';
-          document.getElementById('f-query').value = '';
-        }, 300);
-      }
-      function submitForm() {
-        const name  = document.getElementById('f-name').value.trim();
-        const email = document.getElementById('f-email').value.trim();
-        const query = document.getElementById('f-query').value.trim();
-        if (!name || !email) { alert('please enter your name and email.'); return; }
-        const subject = encodeURIComponent(`Inquiry: ${name}`);
-        const body    = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nQuery: ${query}`);
-        window.location.href = `mailto:aamir@zerobridge.net?subject=${subject}&body=${body}`;
-        document.getElementById('modal-form-wrap').style.display = 'none';
-        document.getElementById('modal-success').classList.add('visible');
-        setTimeout(closeModal, 2500);
-      }
-
-      document.getElementById('modal').addEventListener('click', function(e) {
-        if (e.target === this) closeModal();
-      });
-    </script>
-
-  </body>
+</body>
 </html>
