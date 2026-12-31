@@ -49,8 +49,8 @@
 .more li{padding:11px 0;border-top:1px solid var(--line);font-weight:600}
 @media(max-width:820px){.offer summary{grid-template-columns:1fr 28px}.offer summary span{grid-column:1;grid-row:2;font-size:17px}.more{grid-template-columns:1fr}.ohead{padding-right:0}}
 @media(max-width:480px){.more ul{grid-template-columns:1fr}}
-.days{display:flex;gap:min(.45vw,5px);height:clamp(44px,6vw,84px);margin-top:36px}.days i{flex:1;background:var(--red)}
-.nums .n1 .key{font-size:15px;margin-top:12px}
+.days{display:flex;gap:min(.45vw,5px);height:26px;margin-top:22px;grid-column:1/-1}.days i{flex:1;background:var(--red)}
+.nums .n1 .key{font-size:14px;margin-top:8px;grid-column:1/-1}
 .stick{align-self:start}
 @media(min-width:821px){.stick{position:sticky;top:110px}}
 .svc h2,.svc .lead{background:var(--paper);width:fit-content}
@@ -61,11 +61,13 @@
 .list article:hover ul{color:var(--on-dark)}
 .list li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;background:var(--red);vertical-align:1px}
 @media(max-width:560px){.list article{grid-template-columns:1fr}}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(32px,4vw,56px) 32px;margin-top:clamp(36px,5vw,60px)}
-.nums b{display:block;font-weight:850;font-stretch:110%;letter-spacing:-.04em;line-height:1;font-size:clamp(30px,3vw,42px)}
-.nums p{margin-top:10px;max-width:20em}
-.n1{grid-column:1/-1}.n1 b{font-size:clamp(54px,9.5vw,136px);letter-spacing:-.06em;line-height:.86}
-.nums .n1 p{font-size:20px;margin-top:34px;max-width:none}
+#proof{padding-block:clamp(44px,4.6vw,68px)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px;margin-top:24px}
+.nums b{display:block;font-weight:850;font-stretch:110%;letter-spacing:-.04em;line-height:1;font-size:clamp(25px,2vw,30px)}
+.nums p{margin-top:6px;max-width:20em;font-size:16px;line-height:1.4}
+.n1{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center}.nums .n1 b{font-size:clamp(44px,4.8vw,68px);letter-spacing:-.05em}
+.nums .n1 p{margin:0;max-width:18em;font-size:17px}
+@media(max-width:560px){.n1{grid-template-columns:1fr}.nums .n1 p{margin-top:8px}}
 @media(max-width:760px){.nums{grid-template-columns:1fr 1fr}}
 #clients{padding-inline:0;overflow:hidden}
 .ctop{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-inline:max(5vw,20px);max-width:none}
