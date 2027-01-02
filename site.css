@@ -9,9 +9,9 @@ a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .dark :focus-visible,.red :focus-visible{outline-color:#fff}
 h1,h2,.big{font-weight:850;font-stretch:118%;text-transform:uppercase;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(33px,4.5vw,64px)}
-h2{font-size:clamp(26px,3vw,42px);text-transform:none;font-stretch:110%;font-weight:800;line-height:1.06;letter-spacing:-.03em}
-h3{font-size:21px;font-weight:750;font-stretch:108%;line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(28px,3.2vw,46px)}
+h2{font-size:clamp(23px,2.3vw,33px);text-transform:none;font-stretch:110%;font-weight:800;line-height:1.06;letter-spacing:-.03em}
+h3{font-size:19px;font-weight:750;font-stretch:108%;line-height:1.2;letter-spacing:-.01em}
 .band{padding:clamp(56px,7vw,100px) max(5vw,20px)}
 .in{max-width:1280px;margin-inline:auto}
 .dark{background:var(--ink);color:#fff}
@@ -54,7 +54,7 @@ background:linear-gradient(#fff,#fff) 0 0/34px 3px,linear-gradient(#fff,#fff) 0 
 
 /* footer */
 footer{padding:clamp(56px,7vw,100px) max(5vw,20px) 36px;background:var(--ink);color:#fff}
-footer .big{font-size:clamp(33px,5.4vw,78px)}
+footer .big{font-size:clamp(30px,4.2vw,60px)}
 .foot{display:grid;grid-template-columns:1.5fr 1.2fr .8fr 1fr;gap:32px;margin-top:clamp(40px,6vw,80px);padding-top:28px;border-top:1px solid #3a3c40}
 .foot:first-child{margin-top:0;padding-top:0;border-top:0}
 .foot a{display:block;padding:7px 0;text-decoration:none;width:fit-content}
@@ -65,18 +65,18 @@ footer .big{font-size:clamp(33px,5.4vw,78px)}
 /* page openings with a still from the film */
 .split{display:grid;grid-template-columns:1.15fr 1fr;min-height:min(78svh,700px)}
 .say{align-self:end;padding:72px clamp(28px,4vw,64px) clamp(56px,6vw,88px) max(5vw,20px)}
-.split h1{font-size:clamp(33px,4.4vw,62px)}
+.split h1{font-size:clamp(28px,3.2vw,46px)}
 .still{margin:0;--fi:20px}.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(min-width:1423px){.say{padding-left:calc((100vw - 1280px)/2)}}
 @media(max-width:700px){.split{grid-template-columns:1fr}.still{order:-1;height:46svh;--fi:10px}.say{padding:40px 20px 60px}}
 
 /* contact box */
-#contact h2{max-width:14em;font-size:clamp(28px,3.4vw,48px)}
+#contact h2{max-width:14em;font-size:clamp(24px,2.5vw,36px)}
 form{margin-top:clamp(36px,5vw,64px)}
 label{font-weight:650}
 .ask{display:flex;align-items:stretch;border-bottom:4px solid var(--ink);margin-top:6px}
 .ask:focus-within{border-color:var(--red)}
-.ask input{flex:1;border:0;background:none;color:inherit;padding:14px 0;font:750 clamp(20px,2.6vw,36px)/1.2 Archivo,Arial,sans-serif;letter-spacing:-.03em}
+.ask input{flex:1;border:0;background:none;color:inherit;padding:14px 0;font:750 clamp(19px,2vw,27px)/1.2 Archivo,Arial,sans-serif;letter-spacing:-.03em}
 .ask input:focus{outline:0}.ask input::placeholder{color:#8a8c90;opacity:1}
 .ask .btn{flex:none;margin:8px 0 12px;font-size:18px}.ask .btn:hover{background:var(--ink);color:#fff}
 #sent{margin-top:18px;color:var(--grey)}#sent.done{color:var(--ink);font-weight:700;font-size:21px}
