@@ -40,11 +40,11 @@ nav a{text-decoration:none;font-weight:550;font-size:16px;padding:10px 0;white-s
 nav a:hover,nav [aria-current]{box-shadow:inset 0 -2px var(--red)}
 header .btn{min-height:44px;padding:0 20px;white-space:nowrap}
 .logo{white-space:nowrap}
-@media(max-width:600px){
+@media(max-width:760px){
 html{scroll-padding-top:124px}
 header .in{flex-wrap:wrap;gap:0 16px;padding-block:10px 4px}
 header .btn{margin-left:auto}
-header nav{order:3;width:100%;margin:4px 0 0;gap:28px}
+header nav{order:3;width:100%;margin:4px 0 0;gap:clamp(18px,6vw,28px)}
 }
 
 /* corner brackets on pictures and key panels */
